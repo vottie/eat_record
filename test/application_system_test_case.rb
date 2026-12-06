@@ -1,4 +1,5 @@
 require "test_helper"
+require "support/chrome_reset_fix"
 
 # ブラウザの自動テスト(システムテスト)の共通設定。
 #
