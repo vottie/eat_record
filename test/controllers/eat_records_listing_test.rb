@@ -117,7 +117,13 @@ class EatRecordsListingTest < ActionDispatch::IntegrationTest
     assert_predicate manifest["icons"], :present?
     manifest["icons"].each do |icon|
       assert_equal %w[sizes src type], icon.keys.sort
-      assert_match(/\A\d+x\d+\z/, icon["sizes"])
+      get icon["src"]
+
+      assert_response :ok
+      assert_equal "image/png", response.media_type
+      assert_equal response.media_type, icon["type"]
+      # PNG の IHDR にある幅と高さを、manifest の宣言と照合する。
+      assert_equal response.body.unpack("@16N2").join("x"), icon["sizes"]
     end
   end
 
